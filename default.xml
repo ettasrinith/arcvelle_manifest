@@ -63,4 +63,7 @@
   <include name="internal.xml"/>
   <include name="vanilla.xml"/>
 
+  <!-- Device -->
+  <include name="peridot.xml"/>
+
 </manifest>

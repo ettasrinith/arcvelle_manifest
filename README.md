@@ -42,8 +42,11 @@ cd WORKSPACE
 
 Initialize the manifest repository:
 ```bash
-repo init -u https://github.com/ArcvelleOS/manifest -b vertex --git-lfs
+repo init -u https://github.com/ettasrinith/arcvelle_manifest -b vertex --git-lfs
 ```
+
+This fork tracks the ArcvelleOS `vertex` manifest unchanged and adds one file, `peridot.xml`, which is included last by `default.xml`.
+It is the stock ArcvelleOS manifest plus Xiaomi POCO F6 / Redmi Turbo 3 (peridot).
 
 ### Download the source tree
 
@@ -82,6 +85,15 @@ For Xiaomi marble:
 cd WORKSPACE
 ./rom-build.sh marble
 ```
+
+For Xiaomi POCO F6 / Redmi Turbo 3 (peridot):
+```bash
+cd WORKSPACE
+./rom-build.sh peridot
+```
+
+Peridot needs no `products/peridot` entry in `vendor/aospa`; the device tree owns `aospa_peridot`.
+It can also be built directly with `lunch aospa_peridot-userdebug` and `m bacon`.
 
 Run the builder with `-h` to see every option:
 ```text

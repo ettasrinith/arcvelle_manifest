@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Xiaomi POCO F6 / Redmi Turbo 3 (peridot, SM8635 cliffs) on ArcvelleOS vertex.
+  This file is included last by default.xml; everything not listed here
+  comes stock from the ArcvelleOS vertex manifest (AOSPA calcite base plus
+  the Arcvelle layer). The ROM core stays Arcvelle; only peridot and the
+  QCOM HALs it needs are overridden below.
+
+  Arcvelle publishes no SM8650 forks of the audio/display HALs, so those keep
+  the AOSPA-compatible ett / Neoteric / LineageOS branches.
+-->
+<manifest>
+
+  <!-- Remotes missing from the ArcvelleOS manifest -->
+  <remote name="lineage" fetch="https://github.com/LineageOS" />
+  <remote name="neoteric" fetch="https://github.com/Neoteric-OS" />
+
+  <!-- Device -->
+  <project path="device/xiaomi/peridot" name="ettasrinith/android_device_xiaomi_peridot" remote="github" revision="vertex" />
+
+  <!-- Kernel -->
+  <project path="kernel/xiaomi/sm8635" name="ettasrinith/android_kernel_xiaomi_sm8635" remote="github" revision="pure-24.0" />
+  <project path="kernel/xiaomi/sm8635-modules" name="LineageOS/android_kernel_xiaomi_sm8635-modules" remote="lineage" revision="lineage-24.0" />
+  <project path="kernel/xiaomi/sm8635-devicetrees" name="LineageOS/android_kernel_xiaomi_sm8635-devicetrees" remote="lineage" revision="lineage-24.0" />
+
+  <!-- Hardware -->
+  <project path="hardware/xiaomi" name="ettasrinith/android_hardware_xiaomi" remote="github" revision="vertex" />
+  <project path="hardware/lineage/interfaces" name="LineageOS/android_hardware_lineage_interfaces" remote="lineage" revision="lineage-24.0" />
+  <project path="hardware/qcom-caf/sm8650/display" name="ettasrinith/android_hardware_qcom_display" remote="github" revision="cnb-8650" />
+  <project path="hardware/qcom-caf/sm8650/audio" name="ettasrinith/android_hardware_qcom_audio" remote="github" revision="calcite-8650" />
+  <project path="hardware/qcom-caf/sm8650/audio/agm" name="android_vendor_qcom_opensource_agm" remote="neoteric" revision="cnb-8650" />
+  <project path="hardware/qcom-caf/sm8650/audio/primary-hal" name="android_vendor_qcom_opensource_arpal-lx" remote="neoteric" revision="cnb-8650" />
+
+  <!-- Vendor -->
+  <project path="vendor/xiaomi/peridot" name="ettasrinith/android_vendor_xiaomi_peridot" remote="github" revision="vertex" clone-depth="1" />
+
+  <!-- ROM vendor: Arcvelle vertex plus the peridot device commits (kernel build plumbing, pineapple platform) -->
+  <remove-project path="vendor/aospa" />
+  <project path="vendor/aospa" name="ettasrinith/android_vendor_aospa" remote="github" revision="vertex">
+    <linkfile src="build.sh" dest="rom-build.sh" />
+  </project>
+
+  <!-- QCOM HAL overrides -->
+  <remove-project path="vendor/qcom/opensource/power" />
+  <project path="vendor/qcom/opensource/power" name="ettasrinith/android_vendor_qcom-opensource_power" remote="github" revision="vertex" />
+
+  <remove-project name="AOSPA/android_hardware_qcom_thermal" />
+  <project path="vendor/qcom/opensource/thermal-hal" name="ettasrinith/android_hardware_qcom_thermal" remote="github" revision="vertex" />
+
+  <remove-project path="device/qcom/common" />
+  <project path="device/qcom/common" name="ettasrinith/android_device_qcom_common" remote="github" revision="vertex">
+    <linkfile dest="vendor/qcom/build/tasks/generate_extra_images.mk" src="generate_extra_images.mk" />
+    <!-- add guards for CAF repositories -->
+    <linkfile src="os_pickup_sepolicy_vndr.mk" dest="device/qcom/sepolicy_vndr/SEPolicy.mk" />
+    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/msm8996/Android.bp" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/msm8996/Android.mk" />
+    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/msm8998/Android.bp" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/msm8998/Android.mk" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sdm660/Android.mk" />
+    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sdm660/Android.bp" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sdm845/Android.mk" />
+    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sdm845/Android.bp" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8150/Android.mk" />
+    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sm8150/Android.bp" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8250/Android.mk" />
+    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sm8250/Android.bp" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8350/Android.mk" />
+    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sm8350/Android.bp" />
+    <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm8450/audio/Android.mk" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8450/Android.mk" />
+    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sm8450/Android.bp" />
+    <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm8550/audio/Android.mk" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8550/Android.mk" />
+    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sm8550/Android.bp" />
+    <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm8650/audio/Android.mk" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8650/Android.mk" />
+    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sm8650/Android.bp" />
+    <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm8750/audio/Android.mk" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8750/Android.mk" />
+    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sm8750/Android.bp" />
+  </project>
+
+</manifest>
