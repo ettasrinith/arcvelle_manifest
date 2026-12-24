@@ -80,4 +80,6 @@
     <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sm8750/Android.bp" />
   </project>
 
+  <remove-project name="android_frameworks_native" />
+  <project path="frameworks/native" name="ettasrinith/android_frameworks_native-arcvelle" remote="github" revision="vertex" />
 </manifest>
