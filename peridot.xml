@@ -20,12 +20,12 @@
 
   <!-- Kernel -->
   <project path="kernel/xiaomi/sm8635" name="ettasrinith/android_kernel_xiaomi_sm8635" remote="github" revision="pure-24.0" />
-  <project path="kernel/xiaomi/sm8635-modules" name="LineageOS/android_kernel_xiaomi_sm8635-modules" remote="lineage" revision="lineage-24.0" />
-  <project path="kernel/xiaomi/sm8635-devicetrees" name="LineageOS/android_kernel_xiaomi_sm8635-devicetrees" remote="lineage" revision="lineage-24.0" />
+  <project path="kernel/xiaomi/sm8635-modules" name="android_kernel_xiaomi_sm8635-modules" remote="lineage" revision="lineage-24.0" />
+  <project path="kernel/xiaomi/sm8635-devicetrees" name="android_kernel_xiaomi_sm8635-devicetrees" remote="lineage" revision="lineage-24.0" />
 
   <!-- Hardware -->
   <project path="hardware/xiaomi" name="ettasrinith/android_hardware_xiaomi" remote="github" revision="vertex" />
-  <project path="hardware/lineage/interfaces" name="LineageOS/android_hardware_lineage_interfaces" remote="lineage" revision="lineage-24.0" />
+  <project path="hardware/lineage/interfaces" name="android_hardware_lineage_interfaces" remote="lineage" revision="lineage-24.0" />
   <project path="hardware/qcom-caf/sm8650/display" name="ettasrinith/android_hardware_qcom_display" remote="github" revision="cnb-8650" />
   <project path="hardware/qcom-caf/sm8650/audio" name="ettasrinith/android_hardware_qcom_audio" remote="github" revision="calcite-8650" />
   <project path="hardware/qcom-caf/sm8650/audio/agm" name="android_vendor_qcom_opensource_agm" remote="neoteric" revision="cnb-8650" />
