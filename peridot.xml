@@ -30,6 +30,12 @@
   <project path="hardware/qcom-caf/sm8650/audio" name="ettasrinith/android_hardware_qcom_audio" remote="github" revision="calcite-8650" />
   <project path="hardware/qcom-caf/sm8650/audio/agm" name="android_vendor_qcom_opensource_agm" remote="neoteric" revision="cnb-8650" />
   <project path="hardware/qcom-caf/sm8650/audio/primary-hal" name="android_vendor_qcom_opensource_arpal-lx" remote="neoteric" revision="cnb-8650" />
+  <project path="hardware/qcom-caf/sm8650/audio/graphservices" name="android_vendor_qcom_opensource_audioreach-graphservices" remote="neoteric" revision="cnb-8650" />
+
+  <!-- Kernel build plumbing (vendor/aospa build/tasks/kernel.mk, dt_image.mk, BoardConfigKernel.mk) -->
+  <project path="prebuilts/kernel-build-tools" name="kernel/prebuilts/build-tools" remote="aosp" revision="main-kernel-2025" clone-depth="1" />
+  <project path="prebuilts/tools-lineage" name="android_prebuilts_tools-lineage" remote="lineage" revision="lineage-24.0" clone-depth="1" />
+  <project path="lineage/scripts" name="scripts" remote="lineage" revision="main" />
 
   <!-- Vendor -->
   <project path="vendor/xiaomi/peridot" name="ettasrinith/android_vendor_xiaomi_peridot" remote="github" revision="vertex" clone-depth="1" />
