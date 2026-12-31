@@ -27,10 +27,10 @@
   <project path="hardware/xiaomi" name="ettasrinith/android_hardware_xiaomi" remote="github" revision="vertex" />
   <project path="hardware/lineage/interfaces" name="android_hardware_lineage_interfaces" remote="lineage" revision="lineage-24.0" />
   <project path="hardware/qcom-caf/sm8650/display" name="ettasrinith/android_hardware_qcom_display" remote="github" revision="vertex-aosp" />
-  <project path="hardware/qcom-caf/sm8650/audio" name="ettasrinith/android_hardware_qcom_audio" remote="github" revision="calcite-8650" />
-  <project path="hardware/qcom-caf/sm8650/audio/agm" name="android_vendor_qcom_opensource_agm" remote="neoteric" revision="cnb-8650" />
-  <project path="hardware/qcom-caf/sm8650/audio/primary-hal" name="android_vendor_qcom_opensource_arpal-lx" remote="neoteric" revision="cnb-8650" />
-  <project path="hardware/qcom-caf/sm8650/audio/graphservices" name="android_vendor_qcom_opensource_audioreach-graphservices" remote="neoteric" revision="cnb-8650" />
+  <project path="hardware/qcom-caf/sm8650/audio" name="ettasrinith/android_hardware_qcom_audio" remote="github" revision="vertex-aosp" />
+  <project path="hardware/qcom-caf/sm8650/audio/agm" name="ettasrinith/android_vendor_qcom_opensource_agm" remote="github" revision="vertex-aosp" />
+  <project path="hardware/qcom-caf/sm8650/audio/primary-hal" name="ettasrinith/android_vendor_qcom_opensource_arpal-lx" remote="github" revision="vertex-aosp" />
+  <project path="hardware/qcom-caf/sm8650/audio/graphservices" name="ettasrinith/android_vendor_qcom_opensource_audioreach-graphservices" remote="github" revision="vertex-aosp" />
 
   <!-- Kernel build plumbing (vendor/aospa build/tasks/kernel.mk, dt_image.mk, BoardConfigKernel.mk) -->
   <project path="prebuilts/kernel-build-tools" name="kernel/prebuilts/build-tools" remote="aosp" revision="main-kernel-2025" clone-depth="1" />
@@ -52,10 +52,10 @@
 
   <!-- QCOM HAL overrides -->
   <remove-project path="vendor/qcom/opensource/power" />
-  <project path="vendor/qcom/opensource/power" name="ettasrinith/android_vendor_qcom-opensource_power" remote="github" revision="vertex" />
+  <project path="vendor/qcom/opensource/power" name="ettasrinith/android_vendor_qcom-opensource_power" remote="github" revision="vertex-aosp" />
 
   <remove-project name="AOSPA/android_hardware_qcom_thermal" />
-  <project path="vendor/qcom/opensource/thermal-hal" name="ettasrinith/android_hardware_qcom_thermal" remote="github" revision="vertex" />
+  <project path="vendor/qcom/opensource/thermal-hal" name="ettasrinith/android_hardware_qcom_thermal" remote="github" revision="vertex-aosp" />
 
   <remove-project path="device/qcom/common" />
   <project path="device/qcom/common" name="ettasrinith/android_device_qcom_common" remote="github" revision="vertex-aosp">
