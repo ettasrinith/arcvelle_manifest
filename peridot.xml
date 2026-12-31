@@ -39,6 +39,7 @@
 
   <!-- Vendor -->
   <project path="vendor/xiaomi/peridot" name="ettasrinith/android_vendor_xiaomi_peridot" remote="github" revision="vertex" clone-depth="1" />
+  <remove-project name="proprietary_vendor_qcom_common" />
   <project path="vendor/qcom/common" name="ettasrinith/proprietary_vendor_qcom_common" remote="github" revision="vertex-aosp" />
 
   <!-- Pentas: peridot fork (thermal remap, sysfs touch, no Dolby) -->
