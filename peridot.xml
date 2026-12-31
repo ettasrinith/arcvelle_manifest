@@ -15,6 +15,10 @@
   <remote name="lineage" fetch="https://github.com/LineageOS" />
   <remote name="neoteric" fetch="https://github.com/Neoteric-OS" />
 
+  <!-- Lineage dtc fork: fdtput + fdtoverlaymerge host tools for kernel.mk qcom merge_dtbs (like Neoteric) -->
+  <remove-project name="platform/external/dtc" />
+  <project path="external/dtc" name="android_external_dtc" remote="lineage" revision="lineage-24.0" clone-depth="1" />
+
   <!-- Device -->
   <project path="device/xiaomi/peridot" name="ettasrinith/android_device_xiaomi_peridot" remote="github" revision="vertex" />
 
@@ -36,6 +40,10 @@
   <project path="prebuilts/kernel-build-tools" name="kernel/prebuilts/build-tools" remote="aosp" revision="main-kernel-2025" clone-depth="1" />
   <project path="prebuilts/tools-lineage" name="android_prebuilts_tools-lineage" remote="lineage" revision="lineage-24.0" clone-depth="1" />
   <project path="lineage/scripts" name="scripts" remote="lineage" revision="main" />
+
+  <!-- Drop QCOM legacy kernel_definitions.mk linkfile: duplicate kernel/dtb.img rules; vendor/aospa kernel.mk is canonical -->
+  <remove-project name="AOSPA/android_kernel_build" />
+  <project path="device/qcom/kernelscripts" name="AOSPA/android_kernel_build" remote="aospa" />
 
   <!-- Vendor -->
   <project path="vendor/xiaomi/peridot" name="ettasrinith/android_vendor_xiaomi_peridot" remote="github" revision="vertex" clone-depth="1" />
