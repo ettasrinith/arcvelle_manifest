@@ -19,6 +19,9 @@
   <remove-project name="platform/external/dtc" />
   <project path="external/dtc" name="android_external_dtc" remote="lineage" revision="lineage-24.0" clone-depth="1" />
 
+  <!-- Lineage deprecated-ota: applypatch/imgdiff host tool (build/make/core/Makefile:5987) -->
+  <project path="bootable/deprecated-ota" name="android_bootable_deprecated-ota" remote="lineage" revision="lineage-24.0" clone-depth="1" />
+
   <!-- Device -->
   <project path="device/xiaomi/peridot" name="ettasrinith/android_device_xiaomi_peridot" remote="github" revision="vertex" />
 
