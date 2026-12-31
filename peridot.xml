@@ -58,7 +58,7 @@
   <project path="vendor/qcom/opensource/thermal-hal" name="ettasrinith/android_hardware_qcom_thermal" remote="github" revision="vertex" />
 
   <remove-project path="device/qcom/common" />
-  <project path="device/qcom/common" name="ettasrinith/android_device_qcom_common" remote="github" revision="vertex">
+  <project path="device/qcom/common" name="ettasrinith/android_device_qcom_common" remote="github" revision="vertex-aosp">
     <linkfile dest="vendor/qcom/build/tasks/generate_extra_images.mk" src="generate_extra_images.mk" />
     <!-- add guards for CAF repositories -->
     <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/msm8996/Android.bp" />
