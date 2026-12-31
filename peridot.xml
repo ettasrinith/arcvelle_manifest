@@ -50,8 +50,9 @@
 
   <!-- Vendor -->
   <project path="vendor/xiaomi/peridot" name="ettasrinith/android_vendor_xiaomi_peridot" remote="github" revision="vertex" clone-depth="1" />
+  <!-- Peridot fixes are on vertex; vertex-aosp lacks the namespace/qspm fixes through 0663c384 -->
   <remove-project name="proprietary_vendor_qcom_common" />
-  <project path="vendor/qcom/common" name="ettasrinith/proprietary_vendor_qcom_common" remote="github" revision="vertex-aosp" />
+  <project path="vendor/qcom/common" name="ettasrinith/proprietary_vendor_qcom_common" remote="github" revision="vertex" />
 
   <!-- Pentas: peridot fork (thermal remap, sysfs touch, no Dolby) -->
   <remove-project path="packages/apps/Pentas" />
